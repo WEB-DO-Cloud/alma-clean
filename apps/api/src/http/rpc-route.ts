@@ -144,7 +144,7 @@ export function cookieAuthenticated(request: Request): boolean {
  */
 export function nativeDeviceRequest(request: Request): boolean {
   const bearer = request.headers.get("authorization")?.startsWith("Bearer ") === true;
-  return bearer ? request.headers.get("origin") === "rakazo://" : desktopDeviceRequest(request);
+  return bearer ? request.headers.get("origin") === "alma://" : desktopDeviceRequest(request);
 }
 
 function desktopDeviceRequest(request: Request) {

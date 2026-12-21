@@ -594,7 +594,7 @@ function LayoutContent() {
                     >
                       <Stack.Screen
                         name="index"
-                        options={{ headerShown: false, title: "Rakazo" }}
+                        options={{ headerShown: false, title: "ALMA" }}
                       />
                       <Stack.Screen
                         name="search"

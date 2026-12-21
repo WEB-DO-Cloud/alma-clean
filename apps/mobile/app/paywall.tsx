@@ -62,7 +62,7 @@ import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 
 type SymbolName = ComponentProps<typeof NativeSymbol>["android"];
 
-const TERMS_URL = "https://rakazo.com/terms/";
+const TERMS_URL = "https://alma.invalid/terms/";
 
 // Bots carry the app's only colour, so the paywall's colour is a small crew of them.
 const CREW = [
@@ -361,13 +361,13 @@ export default function Paywall() {
           ) : null}
           {canTryCredits && webCheckout ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`You can try Rakazo with your credits. When they run out, connect your own AI or buy more credits.`}
+              {t`You can try ALMA with your credits. When they run out, connect your own AI or buy more credits.`}
             </Text>
           ) : null}
         </View>
         <View style={styles.footer}>
           <NativeActionButton
-            label={started === "byok" ? t`Connect your AI` : t`Start using Rakazo`}
+            label={started === "byok" ? t`Connect your AI` : t`Start using ALMA`}
             onPress={() => {
               router.back();
               if (started === "byok") router.push("/models");
@@ -375,7 +375,7 @@ export default function Paywall() {
           />
           {canTryCredits ? (
             <NativeActionButton
-              label={t`Try with Rakazo credits`}
+              label={t`Try with ALMA credits`}
               prominence="plain"
               onPress={() => router.back()}
             />
@@ -509,13 +509,13 @@ export default function Paywall() {
           {status.freePeriodEnded ? (
             <>
               <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-                {t`Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
+                {t`Thanks for being an early user. Running ALMA in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
               </Text>
               <LegalLink label={t`Self-hosting guide`} url={SELF_HOST_URL} />
             </>
           ) : !dismissible && monthlyPrice ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`A subscription is required to use Rakazo.`}
+              {t`A subscription is required to use ALMA.`}
             </Text>
           ) : null}
         </View>

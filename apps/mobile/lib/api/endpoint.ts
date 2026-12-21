@@ -82,7 +82,7 @@ export async function probeApiBase(
       fetchImpl(`${parsed.url}/rpc/health`, {
         method: "POST",
         ...(Object.keys(headers).length ? { redirect: "error" as const } : {}),
-        headers: { ...headers, "content-type": "application/json", origin: "rakazo://" },
+        headers: { ...headers, "content-type": "application/json", origin: "alma://" },
         body: JSON.stringify({ json: {} }),
         signal: controller.signal,
       }),
@@ -91,7 +91,7 @@ export async function probeApiBase(
     );
     if (!res.ok) {
       cancelResponseBody(res);
-      return { ok: false, error: t`That URL did not look like a Rakazo server` };
+      return { ok: false, error: t`That URL did not look like a ALMA server` };
     }
     let body: HealthResponse;
     try {
@@ -105,7 +105,7 @@ export async function probeApiBase(
       body = {};
     }
     if (body.error || body.json?.ok !== true) {
-      return { ok: false, error: t`That URL did not look like a Rakazo server` };
+      return { ok: false, error: t`That URL did not look like a ALMA server` };
     }
     return parsed;
   } catch {

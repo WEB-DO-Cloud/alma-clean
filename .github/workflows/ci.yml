@@ -173,8 +173,11 @@ jobs:
           push-to-registry: true
 
   publish-mobile-update:
+    env:
+      RAKAZO_EXPO_PROJECT_ID: ${{ vars.ALMA_EXPO_PROJECT_ID }}
+      RAKAZO_EXPO_OWNER: ${{ vars.ALMA_EXPO_OWNER }}
     name: Publish compatible mobile update
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: vars.ALMA_OTA_ENABLED == 'true' && vars.ALMA_EXPO_PROJECT_ID != '' && vars.ALMA_EXPO_OWNER != '' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -200,7 +203,7 @@ jobs:
           # a published update for the current runtime, the commit that introduced the runtime
           # version anchors the diff, so a native change from an earlier push cannot escape it.
           runtime="$(jq -r .expo.version apps/mobile/app.json)"
-          project="$(jq -r .expo.extra.eas.projectId apps/mobile/app.json)"
+          project="$RAKAZO_EXPO_PROJECT_ID"
           # The GraphQL API reports failures inside an HTTP 200 body, and transport failures
           # leave no body; ota-base.sh must not read either as "no published update".
           # Filter before limiting: updates for other runtimes must not hide this runtime's base.
@@ -262,7 +265,7 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           if [[ -z "$EXPO_TOKEN" ]]; then
-            echo "Add an EXPO_TOKEN repository secret with access to the inbox-zero/rakazo Expo project." >&2
+            echo "Add an EXPO_TOKEN repository secret with access to the configured ALMA Expo project." >&2
             exit 1
           fi
 
@@ -342,7 +345,7 @@ jobs:
       queue: max
     environment:
       name: production
-      url: https://app.rakazo.com
+      url: https://app.alma.com.do
     permissions:
       contents: read
       id-token: write
