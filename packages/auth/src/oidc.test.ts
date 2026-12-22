@@ -444,7 +444,7 @@ describe("OIDC callbacks", () => {
       const callback = await start(
         undefined,
         false,
-        "rakazo://sign-in",
+        "alma://sign-in",
         false,
         {
           serverContext: { signupAttribution: { surface: "desktop" } },
@@ -791,7 +791,7 @@ describe("OIDC callbacks", () => {
       name: "Local",
     });
     rows("user")[0]!.emailVerified = true;
-    const callback = await start(undefined, true, "rakazo://account");
+    const callback = await start(undefined, true, "alma://account");
     const authorize = `${issuer}/authorize?state=${new URL(`${origin}${callback}`).searchParams.get("state")}`;
     cookies = "";
     await request(
@@ -842,7 +842,7 @@ describe("OIDC callbacks", () => {
         return createVerificationValue.call(context.internalAdapter, input);
       },
     );
-    const callback = await start(undefined, false, "rakazo://sign-in");
+    const callback = await start(undefined, false, "alma://sign-in");
     const authorize = `${issuer}/authorize?state=${new URL(`${origin}${callback}`).searchParams.get("state")}`;
     const callbackMarkers = rows("verification").filter((row) =>
       String(row.identifier).startsWith("oidc-callback-"),
@@ -885,7 +885,7 @@ describe("OIDC callbacks", () => {
 
     it("returns only an attempt and a code, which its verifier exchanges once", async () => {
       const returned = await exactReturn();
-      expect(returned.protocol).toBe("rakazo-exact:");
+      expect(returned.protocol).toBe("alma-exact-alpha:");
       expect([...returned.searchParams.keys()].sort()).toEqual(["attempt", "code"]);
       expect(returned.searchParams.get("attempt")).toBe("a1");
       const code = returned.searchParams.get("code");
@@ -904,7 +904,7 @@ describe("OIDC callbacks", () => {
       const callback = await start(
         undefined,
         false,
-        `rakazo-exact://vault-confirm?${new URLSearchParams({ attempt: "a1", challenge })}`,
+        `alma-exact-alpha://vault-confirm?${new URLSearchParams({ attempt: "a1", challenge })}`,
         true,
         {},
         { authorization: `Bearer ${signedBearer(original)}`, "x-skip-oauth-proxy": "true" },
@@ -1536,7 +1536,7 @@ describe("SSO-only account deletion", () => {
       "/sign-in/social",
       {
         provider: "oidc",
-        callbackURL: "rakazo://sign-in",
+        callbackURL: "alma://sign-in",
         additionalData: { reauthenticate: true },
       },
       token,

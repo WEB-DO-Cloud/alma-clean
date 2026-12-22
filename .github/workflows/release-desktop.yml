@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   validate:
+    if: vars.ALMA_DESKTOP_RELEASE_ENABLED == 'true'
     name: Validate stable release
     runs-on: ubuntu-24.04
     outputs:
@@ -215,7 +216,7 @@ jobs:
           PASSKEY_ENTITLEMENTS: ${{ steps.passkeys.outputs.entitlements }}
         run: |
           set -euo pipefail
-          app="apps/desktop/out/mac-universal/Rakazo.app"
+          app="apps/desktop/out/mac-universal/ALMA.app"
           codesign --verify --deep --strict --verbose=2 "$app"
           # Without this entitlement the hardened runtime silences the microphone.
           # Check the app and every helper it signs, and require the value to be true.
@@ -253,9 +254,9 @@ jobs:
           RELEASE_VERSION: ${{ needs.validate.outputs.version }}
         run: |
           set -euo pipefail
-          bundle="$RUNNER_TEMP/server-bundle/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+          bundle="$RUNNER_TEMP/server-bundle/alma-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
           cmp "$RUNNER_TEMP/server-bundle/server-bundle.json" \
-            "apps/desktop/out/mac-universal/Rakazo.app/Contents/Resources/server-bundle.json"
+            "apps/desktop/out/mac-universal/ALMA.app/Contents/Resources/server-bundle.json"
           node -e '
             const [descriptor, file] = process.argv.slice(1);
             const { sha256, size } = JSON.parse(require("node:fs").readFileSync(descriptor, "utf8"));
@@ -270,7 +271,7 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          app="apps/desktop/out/mac-universal/Rakazo.app"
+          app="apps/desktop/out/mac-universal/ALMA.app"
           native="$app/Contents/Resources/app.asar.unpacked/node_modules"
           lipo "$native/@koromix/koffi-darwin-x64/darwin_x64/koffi.node" -verify_arch x86_64
           lipo "$native/@koromix/koffi-darwin-arm64/darwin_arm64/koffi.node" -verify_arch arm64
@@ -308,7 +309,7 @@ jobs:
           rm -f "$entitlements"
           /usr/libexec/PlistBuddy -c "Print :NSAppleEventsUsageDescription" "$app/Contents/Info.plist" > /dev/null
           "$mac_apps" messages unknown < /dev/null | grep -Fq '"unsupported"'
-          ELECTRON_RUN_AS_NODE=1 "$app/Contents/MacOS/Rakazo" -e '
+          ELECTRON_RUN_AS_NODE=1 "$app/Contents/MacOS/ALMA" -e '
             const { createRequire } = require("node:module");
             const appRequire = createRequire(`${process.argv[1]}/Contents/Resources/app.asar/package.json`);
             const koffi = appRequire("koffi");
@@ -377,7 +378,7 @@ jobs:
           if ($executables.Count -lt 2) { throw "Windows installer or application was not created." }
           $config = "apps/desktop/out/win-unpacked/resources/app-update.yml"
           $feed = Get-Content -Raw $config
-          foreach ($expected in @("provider: github", "owner: elie222", "repo: rakazo")) {
+          foreach ($expected in @("provider: github", "owner: WEB-DO-Cloud", "repo: alma-clean")) {
             if ($feed -notmatch "(?m)^$([regex]::Escape($expected))\r?$") {
               throw "Windows update config missing '$expected'."
             }
@@ -421,8 +422,8 @@ jobs:
           test -n "$config"
           test -f "$config"
           grep -Fqx "provider: github" "$config"
-          grep -Fqx "owner: elie222" "$config"
-          grep -Fqx "repo: rakazo" "$config"
+          grep -Fqx "owner: WEB-DO-Cloud" "$config"
+          grep -Fqx "repo: alma-clean" "$config"
           test -f apps/desktop/out/latest-linux.yml
           grep -Fqx "version: $RELEASE_VERSION" apps/desktop/out/latest-linux.yml
       - name: Sign Linux AppImage updates
@@ -474,7 +475,7 @@ jobs:
             apps/desktop/out/*.exe
             apps/desktop/out/latest*.yml
             apps/desktop/out/*.zip
-            apps/desktop/out/rakazo-server-*.tar.xz
+            apps/desktop/out/alma-server-*.tar.xz
             apps/desktop/out/server-bundle.json
           if-no-files-found: error
           compression-level: 0
@@ -520,7 +521,7 @@ jobs:
           while IFS= read -r platform; do
             case "$platform" in
               macos)
-                test -s "release-artifacts/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+                test -s "release-artifacts/alma-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
                 test -s release-artifacts/server-bundle.json
                 test -f release-artifacts/latest-mac.yml
                 compgen -G 'release-artifacts/*.dmg' >/dev/null
@@ -587,7 +588,7 @@ jobs:
           node scripts/release/desktop-release.mjs notes "$RELEASE_VERSION" > "$RUNNER_TEMP/release-notes.md"
           gh release create "$RELEASE_TAG" release-artifacts/* \
             --draft --notes-file "$RUNNER_TEMP/release-notes.md" --generate-notes \
-            --title "Rakazo $RELEASE_TAG" --verify-tag
+            --title "ALMA $RELEASE_TAG" --verify-tag
       - name: Publish the completed release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -605,9 +606,11 @@ jobs:
           fi
 
   winget:
+    env:
+      ALMA_WINGET_ID: ${{ vars.ALMA_WINGET_ID }}
     name: Submit the Windows installer to winget
     needs: [validate, publish]
-    if: contains(needs.validate.outputs.platforms, '"windows"')
+    if: vars.ALMA_STORES_VERIFIED == 'true' && github.event_name == 'workflow_dispatch' # Operator approval required.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions: {}
@@ -631,14 +634,14 @@ jobs:
           echo "b03b020eec98acfb0b53e284a6e21815b884be33de6785b97e7a120f0e748966  $archive" | sha256sum -c -
           tar -xzf "$archive" -C "$RUNNER_TEMP" komac
           release="https://github.com/${GITHUB_REPOSITORY}/releases"
-          "$RUNNER_TEMP/komac" update Rakazo.Rakazo --version "$RELEASE_VERSION" \
-            --urls "$release/download/$RELEASE_TAG/Rakazo-Setup-$RELEASE_VERSION.exe" \
+          "$RUNNER_TEMP/komac" update "${ALMA_WINGET_ID:?}" --version "$RELEASE_VERSION" \
+            --urls "$release/download/$RELEASE_TAG/ALMA-Setup-$RELEASE_VERSION.exe" \
             --release-notes-url "$release/tag/$RELEASE_TAG" --submit
 
   snap:
     name: Release the snap to the Snap Store
     needs: [validate, publish]
-    if: contains(needs.validate.outputs.platforms, '"linux"')
+    if: vars.ALMA_STORES_VERIFIED == 'true' && github.event_name == 'workflow_dispatch' # Operator approval required.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

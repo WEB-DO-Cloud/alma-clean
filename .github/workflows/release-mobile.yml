@@ -25,8 +25,11 @@ concurrency:
 
 jobs:
   ios:
+    env:
+      RAKAZO_EXPO_PROJECT_ID: ${{ vars.ALMA_EXPO_PROJECT_ID }}
+      RAKAZO_EXPO_OWNER: ${{ vars.ALMA_EXPO_OWNER }}
     name: Build iOS and submit it for App Store review
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.ALMA_MOBILE_RELEASE_ENABLED == 'true' && vars.ALMA_EXPO_PROJECT_ID != '' && vars.ALMA_EXPO_OWNER != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -73,7 +76,7 @@ jobs:
           if [[ -n "$EXISTING_BUILD_ID" ]]; then
             pnpm exec eas build:view "$EXISTING_BUILD_ID" --json | jq '[.]' > "$RUNNER_TEMP/build.json"
             jq -e \
-              --arg project "$(node -p 'require("./app.json").expo.extra.eas.projectId')" \
+              --arg project "$RAKAZO_EXPO_PROJECT_ID" \
               --arg identifier "$(node -p 'require("./app.json").expo.ios.bundleIdentifier')" \
               '.[0] | .status == "FINISHED" and .platform == "IOS" and .buildProfile == "production" and .app.id == $project and .appIdentifier == $identifier' \
               "$RUNNER_TEMP/build.json" > /dev/null

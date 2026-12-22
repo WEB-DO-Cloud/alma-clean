@@ -7,7 +7,7 @@ export const AGENT_DISCOVERY_LINKS =
 
 const home = getHomeCopy("en");
 
-export const HOME_MARKDOWN = `# Rakazo
+export const HOME_MARKDOWN = `# ALMA
 
 ${home.hero.eyebrow}
 
@@ -59,45 +59,45 @@ ${getHomeCopy("en")
 
 ${home.cta.copy}
 
-- [Agent setup prompt](https://github.com/elie222/rakazo/blob/main/SETUP_PROMPT.md)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
-- [Full self-hosting reference](https://github.com/elie222/rakazo/blob/main/docs/self-host.md)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Source code](https://github.com/elie222/rakazo)
+- [Agent setup prompt](https://github.com/WEB-DO-Cloud/alma-clean/blob/main/SETUP_PROMPT.md)
+- [Self-hosting guide](https://alma.invalid/self-hosted-ai-agent/)
+- [Full self-hosting reference](https://github.com/WEB-DO-Cloud/alma-clean/blob/main/docs/self-host.md)
+- [OpenClaw comparison](https://alma.invalid/openclaw-alternative/)
+- [Source code](https://github.com/WEB-DO-Cloud/alma-clean)
 
 ## Site index
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Self-hosted AI agent](https://rakazo.com/self-hosted-ai-agent/)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Alternatives](https://rakazo.com/alternatives/)
-- [Docs](https://rakazo.com/docs/)
-- [Changelog](https://rakazo.com/changelog/)
-- [Integrations](https://rakazo.com/integrations/)
-- [Sandboxes for AI agents](https://rakazo.com/sandboxes/)
-- [Integration platforms for AI agents](https://rakazo.com/integration-platforms/)
-- [Voice providers for AI agents](https://rakazo.com/voice-providers/)
-- [Blog](https://rakazo.com/blog/)
-- [Grok Bot alternatives](https://rakazo.com/grok-bot-alternative/)
-- [Pricing](https://rakazo.com/pricing/): free to self-host, or hosted with your own model or Rakazo credits.
-- [Enterprise](https://rakazo.com/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
-- [Download](https://rakazo.com/download/): desktop, mobile, and web apps.
-- [About](https://rakazo.com/about/)
-- [Brand](https://rakazo.com/brand/)
-- [Support](https://rakazo.com/support/)
-- [Privacy](https://rakazo.com/privacy/)
-- [Terms](https://rakazo.com/terms/)
-- [Sitemap](https://rakazo.com/sitemap-index.xml)
+- [Agent instructions](https://alma.invalid/llms.txt)
+- [Self-hosted AI agent](https://alma.invalid/self-hosted-ai-agent/)
+- [OpenClaw comparison](https://alma.invalid/openclaw-alternative/)
+- [Alternatives](https://alma.invalid/alternatives/)
+- [Docs](https://alma.invalid/docs/)
+- [Changelog](https://alma.invalid/changelog/)
+- [Integrations](https://alma.invalid/integrations/)
+- [Sandboxes for AI agents](https://alma.invalid/sandboxes/)
+- [Integration platforms for AI agents](https://alma.invalid/integration-platforms/)
+- [Voice providers for AI agents](https://alma.invalid/voice-providers/)
+- [Blog](https://alma.invalid/blog/)
+- [Grok Bot alternatives](https://alma.invalid/grok-bot-alternative/)
+- [Pricing](https://alma.invalid/pricing/): free to self-host, or hosted with your own model or ALMA credits.
+- [Enterprise](https://alma.invalid/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
+- [Download](https://alma.invalid/download/): desktop, mobile, and web apps.
+- [About](https://alma.invalid/about/)
+- [Brand](https://alma.invalid/brand/)
+- [Support](https://alma.invalid/support/)
+- [Privacy](https://alma.invalid/privacy/)
+- [Terms](https://alma.invalid/terms/)
+- [Sitemap](https://alma.invalid/sitemap-index.xml)
 `;
 
 export const NOT_FOUND_MARKDOWN = `# Page not found
 
-The requested Rakazo page does not exist.
+The requested ALMA page does not exist.
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Site map](https://rakazo.com/sitemap-index.xml)
-- [Home](https://rakazo.com/)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
+- [Agent instructions](https://alma.invalid/llms.txt)
+- [Site map](https://alma.invalid/sitemap-index.xml)
+- [Home](https://alma.invalid/)
+- [Self-hosting guide](https://alma.invalid/self-hosted-ai-agent/)
 `;
 
 type MediaPreference = {

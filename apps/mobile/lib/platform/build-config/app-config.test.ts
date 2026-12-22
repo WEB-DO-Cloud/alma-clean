@@ -115,13 +115,13 @@ describe("mobile app config", () => {
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.rakazo.app", supportsTablet: true },
+      ios: { bundleIdentifier: "do.alma.app", supportsTablet: true },
       plugins: [
         "expo-router",
         [
           "expo-sharing",
           {
-            ios: { enabled: true, appGroupId: "group.com.rakazo.app" },
+            ios: { enabled: true, appGroupId: "group.do.alma.app" },
             android: { enabled: true },
           },
         ],
@@ -136,13 +136,13 @@ describe("mobile app config", () => {
                 appExtensions: [
                   {
                     targetName: "RakazoWidgets",
-                    bundleIdentifier: "com.rakazo.app.widgets",
+                    bundleIdentifier: "do.alma.app.widgets",
                   },
                   {
                     targetName: "expo-sharing-extension",
-                    bundleIdentifier: "com.rakazo.app.expo-sharing-extension",
+                    bundleIdentifier: "do.alma.app.expo-sharing-extension",
                     entitlements: {
-                      "com.apple.security.application-groups": ["group.com.rakazo.app"],
+                      "com.apple.security.application-groups": ["group.do.alma.app"],
                     },
                   },
                   {
@@ -217,7 +217,7 @@ describe("mobile app config", () => {
       updates: { enabled: false, fallbackToCacheTimeout: 0 },
     });
     expect(actual).not.toHaveProperty("owner");
-    expect(upstream.ios?.bundleIdentifier).toBe("com.rakazo.app");
+    expect(upstream.ios?.bundleIdentifier).toBe("do.alma.app");
   });
 
   it("points push tokens and OTA updates at a self-built app's own Expo project", () => {
@@ -272,7 +272,7 @@ describe("mobile app config", () => {
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.rakazo.app" },
+      ios: { bundleIdentifier: "do.alma.app" },
       extra: {
         ...config.extra,
         eas: {
@@ -283,7 +283,7 @@ describe("mobile app config", () => {
                 appExtensions: [
                   {
                     targetName: "AgentNotifications",
-                    bundleIdentifier: "com.rakazo.app.notifications",
+                    bundleIdentifier: "do.alma.app.notifications",
                   },
                 ],
               },
